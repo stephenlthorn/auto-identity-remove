@@ -118,7 +118,11 @@ describe('the placeholder person', () => {
         assert.equal(back, url, `${b.name}: the URL depends on something other than the person's fields`);
       }
     });
-    assert.ok(personDependent > 0, 'at least one broker URL embeds the person, or this test proves nothing');
+    // Since CheckPeople went email-only (2026-12) no opt-out URL embeds the person, so personDependent
+    // can be 0 and the loop above guards against one coming back. What keeps it from comparing two
+    // identical lists is that the lists really are per person: the sentinel's values are in its own.
+    const sentinelValues = forSentinel.flatMap((b) => Object.values(b.formFields || {}));
+    assert.ok(sentinelValues.includes(SENTINEL_PERSON.firstName), 'the list is built per person, or this test proves nothing');
   });
 
   test('the broker list the check loads has no search URL to visit: only optOutUrl is ever used', () => {

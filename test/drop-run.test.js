@@ -55,10 +55,14 @@ test('aidr drop with no registry list tells you to run update-brokers', async ()
 test('aidr drop --done --on records the day in state.json; --clear removes it', async () => {
   const sandbox = createSandbox({ config: config([person()]), state: { optOuts: { Spokeo: { lastSuccess: '2026-09-01T00:00:00.000Z' } } } });
   try {
-    const done = await runWatcher(sandbox, ['--drop', '--done', '--on', '2026-09-01']);
+    // A day relative to now: a fixed day stops being inside its 90-day window and the message changes.
+    const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+    const on = isoDay(Date.now() - 10 * 86400000);
+    const until = isoDay(Date.parse(on) + 90 * 86400000);
+    const done = await runWatcher(sandbox, ['--drop', '--done', '--on', on]);
     assert.equal(done.code, 0, done.stdout + done.stderr);
-    assert.match(done.stdout, /brokers have until 2026-11-30/);
-    assert.deepEqual(days(sandbox.readState().drop), { 'Jane Sample': '2026-09-01' });
+    assert.match(done.stdout, new RegExp(`brokers have until ${until}`));
+    assert.deepEqual(days(sandbox.readState().drop), { 'Jane Sample': on });
     assert.ok(sandbox.readState().optOuts.Spokeo, 'the opt-out history is untouched');
 
     const cleared = await runWatcher(sandbox, ['--drop', '--clear']);

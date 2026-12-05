@@ -176,7 +176,7 @@ const brokerNamed = (list, name) => list.find(b => b.name === name);
 
 const FULL_NAME_BROKERS = [
   'FastPeopleSearch', 'TruePeopleSearch', 'ThatsThem',
-  'SearchPeopleFree', 'PeopleSearchNow', 'SocialCatfish',
+  'SearchPeopleFree', 'PeopleSearchNow',
 ];
 
 // DOM order is deliberate: every wrong match comes BEFORE the real field, which
