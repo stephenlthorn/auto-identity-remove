@@ -179,7 +179,7 @@ describe('forms real-browser checks', { skip: !ENABLED }, () => {
   }
   const valueOf = (page, sel) => page.locator(sel).first().inputValue();
 
-  for (const name of ['FastPeopleSearch', 'TruePeopleSearch', 'ThatsThem', 'SearchPeopleFree', 'PeopleSearchNow', 'SocialCatfish']) {
+  for (const name of ['FastPeopleSearch', 'TruePeopleSearch', 'ThatsThem', 'SearchPeopleFree', 'PeopleSearchNow']) {
     test(`${name}: full name goes only into the name field on a real form`, async () => {
       const broker = brokersFor(PERSON).find(b => b.name === name);
       const page = await formPage(`

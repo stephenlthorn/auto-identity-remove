@@ -2,6 +2,16 @@
 
 A release is cut by bumping `version` in `package.json` on main. The section here for that version becomes the release notes, so every version needs one.
 
+## Unreleased
+
+### Changed
+
+- **Ten brokers updated after the weekly health check flagged them** (#26-#35). Each opt-out page was loaded again on 2026-12-05 and the definitions follow what the sites show now:
+  - **CheckPeople** is an email-only suppression form that sends a verification link; **SocialCatfish** splits the name into first and last; **PrivateRecords** uses its removal form (`?type=removal`) instead of the sale-only opt-out.
+  - **InfoTracer** has no opt-out form any more and is now an email broker (privacy@infotracer.com). It no longer receives `--pollute` noise.
+  - **PeopleSmart, Acxiom, LexisNexis, Epsilon and DataAxle** are now `manual`: their opt-outs moved behind bot checks, multi-step OneTrust portals, a CAPTCHA, or fields config.json does not hold. Each has the steps in its notes.
+  - **Oracle Data Cloud is removed.** Oracle shut down Oracle Advertising in September 2024 and the opt-out host now redirects to an end-of-life page. `brokers.js` lists 47 explicit brokers.
+
 ## 2.2.0 - 2026-11-17
 
 Look before you send, and a dated answer to "does this broker's form still work?". Read **Limits** before you rely on either: both are narrower than the roadmap hoped.

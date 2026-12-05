@@ -1,12 +1,12 @@
 # Broker Status
 
-> **What this page is:** a weekly health check of the opt-out pages of the 48 explicit brokers in `brokers.js`. A scheduled job loads each page with a plain headless browser and checks that the page answers and that the selectors the definition relies on still exist. It is generated: edit `brokers.js` or let the weekly job refresh `data/broker-health.json`, then run `node scripts/generate-status.js`. Do not edit the table by hand.
+> **What this page is:** a weekly health check of the opt-out pages of the 47 explicit brokers in `brokers.js`. A scheduled job loads each page with a plain headless browser and checks that the page answers and that the selectors the definition relies on still exist. It is generated: edit `brokers.js` or let the weekly job refresh `data/broker-health.json`, then run `node scripts/generate-status.js`. Do not edit the table by hand.
 >
 > **Limits, plainly:** the check looks at the shape of the form. It never types, clicks or submits, so it cannot tell you whether a submission deletes anything. It cannot tell the real opt-out form from another form with the same fields on the page (a newsletter box with an email field and a submit button satisfies `input[type="email"]` plus `button[type="submit"]`). `aidr verify` is the check for that. And the weekly job runs from a data centre address that some sites refuse, so a page can be `blocked` here and fine from your home connection. `aidr doctor --brokers` runs the same check from your own machine.
 
 The last check ran on 2026-11-30, from the weekly GitHub Actions job (a data centre address).
 
-**12 ok, 13 drifted, 18 blocked, 0 dead, 1 error** out of 44 brokers with a page to check; 4 n/a (email brokers have no page).
+**12 ok, 12 drifted, 18 blocked, 0 dead, 1 error** out of 43 brokers with a page to check; 4 n/a (email brokers have no page).
 
 ## Health labels
 
@@ -18,11 +18,14 @@ The last check ran on 2026-11-30, from the weekly GitHub Actions job (a data cen
 - `n/a` - email brokers. Removal is an email, so there is no page to check.
 - `not checked yet` - the broker has no result in `data/broker-health.json`.
 
-**Brokers known to be dead, moved or removed (as of Nov 2026):**
+**Brokers known to be dead, moved or removed (as of Dec 2026):**
 - **NationalPublicData**: defunct (Aug 2024 SSN breach + Oct 2024 bankruptcy). Listing kept for historical reference; opt-out flow does not work.
 - **Clearbit**: acquired by HubSpot (Nov 2023), now "Breeze Intelligence". Opt-out runs through a DataGrail request center at preferences.clearbit.com. Now `manual`: the form needs a custom dropdown and a second confirm step that the direct-form runner cannot complete.
-- **Acxiom**: live but requires multi-step identity verification at acxiom.com/about-us/privacy/. Single-form POST will fail.
-- **LexisNexis Risk Solutions**: requires a fillable PDF mailed/faxed + a separate portal at consumer.risk.lexisnexis.com. Single-form POST will fail.
+- **Acxiom**: `manual` since Dec 2026. The old isapps.acxiom.com form redirects to acxiom.com/optout/, which links to OneTrust request forms with several steps and identity verification.
+- **LexisNexis Risk Solutions**: `manual` since Dec 2026. optout.lexisnexis.com redirects to an information page; the request is a multi-step portal form at consumer.risk.lexisnexis.com/optrequest, or a mailed PDF form.
+- **Epsilon**, **DataAxle**, **PeopleSmart**: `manual` since Dec 2026. Epsilon's form appears only after a country and region are picked and sits behind reCAPTCHA; DataAxle's request form requires a street address and phone number that config.json does not hold; peoplesmart.com became a B2B contact-data site and its opt-out search is behind a Cloudflare challenge.
+- **InfoTracer**: an `email` broker since Dec 2026. Its opt-out page no longer has a form; removal is by email to privacy@infotracer.com.
+- **Oracle Data Cloud**: removed from `brokers.js` (Dec 2026). Oracle shut down Oracle Advertising on 2024-09-30 and datacloudoptout.oracle.com now redirects to an end-of-life page.
 - **ZoomInfo**: opt-out is at privacyrequest.zoominfo.com/remove/verify, behind a "Press & Hold" bot challenge and email verification. Now `manual`.
 - **Andrews Wharton**: added to `brokers.js` as `manual` (Oct 2026). It came from the Markup dataset, and the generic runner submitted the marketing sign-up form on its homepage as if it were an opt-out. The explicit entry keeps the generic runner off that host; the real opt-out is Stirista's portal at unsubscribe.stirista.com.
 - **ClustrMaps**: removed from `brokers.js` (Oct 2026). Its own DNS points clustrmaps.com at 127.0.0.1 (since about Sep 2026), so the site is unreachable everywhere; the domain is still registered and may return.
@@ -41,7 +44,7 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 - **US-only** - site indexes US public records / voter data / phone directories; automatically skipped for non-US users.
 - **Search step** - `yes` when the broker has a search URL the runner uses to find your listing first; the date is when that search page was last confirmed to work, if it has been.
 
-**This list covers the 48 explicit brokers in `brokers.js` only.** The other ~490 brokers in `data/markup-parsed.json` and `data/badbool-extra.json` are handled by the heuristic generic runner - every one of those is best-effort. Run `node watcher.js --verify` to spot-check whether opt-outs are still in effect.
+**This list covers the 47 explicit brokers in `brokers.js` only.** The other ~490 brokers in `data/markup-parsed.json` and `data/badbool-extra.json` are handled by the heuristic generic runner - every one of those is best-effort. Run `node watcher.js --verify` to spot-check whether opt-outs are still in effect.
 
 ---
 
@@ -56,7 +59,7 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 | BeenVerified | direct-form | yes | blocked | 2026-11-30 | yes | no |
 | Intelius | direct-form | no | blocked | 2026-11-30 | no | no |
 | PeopleFinders | direct-form | no | blocked | 2026-11-30 | no | no |
-| PeopleSmart | direct-form | no | drifted | 2026-11-30 | no | no |
+| PeopleSmart | manual | n/a | drifted | 2026-11-30 | no | no |
 | MyLife | search-form | yes | blocked | 2026-11-30 | no | yes (not checked) |
 | Nuwber | search-form | no | blocked | 2026-11-30 | no | yes (not checked) |
 | FamilyTreeNow | direct-form | yes | blocked | 2026-11-30 | no | no |
@@ -66,12 +69,12 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 | SmartBackgroundChecks | direct-form | no | drifted | 2026-11-30 | no | no |
 | SearchPeopleFree | direct-form | no | blocked | 2026-11-30 | no | no |
 | PeopleSearchNow | direct-form | no | drifted | 2026-11-30 | no | no |
-| InfoTracer | direct-form | no | drifted | 2026-11-30 | no | no |
-| SocialCatfish | direct-form | no | drifted | 2026-11-30 | no | no |
+| InfoTracer | email | n/a | drifted | 2026-11-30 | no | no |
+| SocialCatfish | direct-form | yes | drifted | 2026-11-30 | no | no |
 | NationalPublicData | direct-form | no | blocked | 2026-11-30 | no | no |
 | PrivateRecords | direct-form | no | drifted | 2026-11-30 | no | no |
-| Acxiom | direct-form | no | drifted | 2026-11-30 | no | no |
-| LexisNexis | direct-form | no | drifted | 2026-11-30 | no | no |
+| Acxiom | manual | n/a | drifted | 2026-11-30 | no | no |
+| LexisNexis | manual | n/a | drifted | 2026-11-30 | no | no |
 | ZoomInfo | manual | n/a | blocked | 2026-11-30 | no | no |
 | Clearbit | manual | n/a | ok | 2026-11-30 | no | no |
 | Andrews Wharton | manual | n/a | ok | 2026-11-30 | no | no |
@@ -80,11 +83,10 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 | TruthFinder | direct-form | no | blocked | 2026-11-30 | no | no |
 | InstantCheckmate | direct-form | no | blocked | 2026-11-30 | no | no |
 | Spokeo (email) | email | n/a | n/a | 2026-11-30 | no | no |
-| Epsilon | direct-form | no | drifted | 2026-11-30 | no | no |
-| Oracle Data Cloud | direct-form | no | drifted | 2026-11-30 | no | no |
+| Epsilon | manual | n/a | drifted | 2026-11-30 | no | no |
 | Equifax (marketing) | direct-form | no | error | 2026-11-30 | no | no |
 | Experian (marketing) | direct-form | no | blocked | 2026-11-30 | no | no |
-| DataAxle | direct-form | no | drifted | 2026-11-30 | no | no |
+| DataAxle | manual | n/a | drifted | 2026-11-30 | no | no |
 | Truecaller | manual | n/a | ok | 2026-11-30 | no | no |
 | Sync.ME | direct-form | yes | ok | 2026-11-30 | yes | no |
 | CallApp | direct-form | no | ok | 2026-11-30 | no | no |

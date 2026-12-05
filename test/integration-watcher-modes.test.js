@@ -142,8 +142,8 @@ test('--know --dry-run previews a request per person and broker, and changes not
     const r = await runWatcher(sandbox, ['--know', '--dry-run']);
     assert.equal(r.code, 0, r.stderr);
     assert.match(r.stdout, /DRY RUN - previews only/);
-    assert.match(r.stdout, /4 email broker\(s\) x 2 person\(s\)/);
-    assert.equal((r.stdout.match(/\[preview\] Right-to-know/g) || []).length, 8);
+    assert.match(r.stdout, /5 email broker\(s\) x 2 person\(s\)/);
+    assert.equal((r.stdout.match(/\[preview\] Right-to-know/g) || []).length, 10);
     assert.match(r.stdout, /already sent: 0/);
     assert.equal(fs.readFileSync(sandbox.state, 'utf8'), before);
     assert.deepEqual(sandbox.fakeEvents(), [], 'right-to-know needs no browser');
@@ -157,7 +157,7 @@ test('--know does not re-send a request that is still inside its response window
     const r = await runWatcher(sandbox, ['--know', '--dry-run']);
     assert.equal(r.code, 0, r.stderr);
     assert.match(r.stdout, /already sent: 2/);
-    assert.equal((r.stdout.match(/\[preview\] Right-to-know/g) || []).length, 6);
+    assert.equal((r.stdout.match(/\[preview\] Right-to-know/g) || []).length, 8);
   });
 });
 

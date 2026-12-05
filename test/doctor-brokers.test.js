@@ -138,12 +138,13 @@ describe('runBrokerHealthDoctor', () => {
       assert.equal(haystack.toLowerCase().includes(value.toLowerCase()), false, `leaked ${value}`);
       assert.equal(haystack.includes(encodeURIComponent(value)), false, `leaked ${value} (encoded)`);
     }
-    assert.ok(seen.gotos.some((u) => /Jane/.test(u)), 'the placeholder person is what reaches a URL');
   });
 
-  it('the sentinel config really would reach a URL if the list were built from it (so the test above can fail)', () => {
+  it('the sentinel config really would reach the broker list if it were built from it (so the test above can fail)', () => {
+    // No opt-out URL carries the person since CheckPeople moved to an email-only
+    // form (2026-12), but the list is still built per person: its form values are.
     const forReal = require('../brokers').forPerson({ firstName: 'Zqfirst', lastName: 'Zqlast', state: 'ZQ', zip: '99999', email: 'zq@zq.invalid' });
-    assert.ok(forReal.some((b) => /Zqfirst/.test(String(b.optOutUrl))), 'a broker URL embeds the person');
+    assert.ok(forReal.some((b) => Object.values(b.formFields || {}).includes('Zqfirst')), 'a broker form value embeds the person');
   });
 
   it('loads each opt-out page once, and none for an email broker', async () => {

@@ -3,12 +3,12 @@
   "runner": "ci",
   "summary": {
     "ok": 12,
-    "drifted": 13,
+    "drifted": 12,
     "blocked": 18,
     "dead": 0,
     "error": 1,
     "na": 4,
-    "total": 44
+    "total": 43
   },
   "results": {
     "Spokeo": {
@@ -255,16 +255,6 @@
       "missing": [
         "input[name*=\"first\" i]",
         "input[name*=\"last\" i]",
-        "input[type=\"email\"]",
-        "button[type=\"submit\"]"
-      ]
-    },
-    "Oracle Data Cloud": {
-      "status": "drifted",
-      "detail": "2 of 2 selectors match nothing visible: input[type=\"email\"] | button[type=\"submit\"] (redirected to www.oracle.com)",
-      "checkedAt": "2026-11-30T17:30:23.879Z",
-      "previousStatus": "drifted",
-      "missing": [
         "input[type=\"email\"]",
         "button[type=\"submit\"]"
       ]

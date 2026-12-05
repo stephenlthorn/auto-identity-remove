@@ -108,11 +108,14 @@ ${totalsLine(brokers, results)}
 - \`n/a\` - email brokers. Removal is an email, so there is no page to check.
 - \`not checked yet\` - the broker has no result in \`data/broker-health.json\`.
 
-**Brokers known to be dead, moved or removed (as of Nov 2026):**
+**Brokers known to be dead, moved or removed (as of Dec 2026):**
 - **NationalPublicData**: defunct (Aug 2024 SSN breach + Oct 2024 bankruptcy). Listing kept for historical reference; opt-out flow does not work.
 - **Clearbit**: acquired by HubSpot (Nov 2023), now "Breeze Intelligence". Opt-out runs through a DataGrail request center at preferences.clearbit.com. Now \`manual\`: the form needs a custom dropdown and a second confirm step that the direct-form runner cannot complete.
-- **Acxiom**: live but requires multi-step identity verification at acxiom.com/about-us/privacy/. Single-form POST will fail.
-- **LexisNexis Risk Solutions**: requires a fillable PDF mailed/faxed + a separate portal at consumer.risk.lexisnexis.com. Single-form POST will fail.
+- **Acxiom**: \`manual\` since Dec 2026. The old isapps.acxiom.com form redirects to acxiom.com/optout/, which links to OneTrust request forms with several steps and identity verification.
+- **LexisNexis Risk Solutions**: \`manual\` since Dec 2026. optout.lexisnexis.com redirects to an information page; the request is a multi-step portal form at consumer.risk.lexisnexis.com/optrequest, or a mailed PDF form.
+- **Epsilon**, **DataAxle**, **PeopleSmart**: \`manual\` since Dec 2026. Epsilon's form appears only after a country and region are picked and sits behind reCAPTCHA; DataAxle's request form requires a street address and phone number that config.json does not hold; peoplesmart.com became a B2B contact-data site and its opt-out search is behind a Cloudflare challenge.
+- **InfoTracer**: an \`email\` broker since Dec 2026. Its opt-out page no longer has a form; removal is by email to privacy@infotracer.com.
+- **Oracle Data Cloud**: removed from \`brokers.js\` (Dec 2026). Oracle shut down Oracle Advertising on 2024-09-30 and datacloudoptout.oracle.com now redirects to an end-of-life page.
 - **ZoomInfo**: opt-out is at privacyrequest.zoominfo.com/remove/verify, behind a "Press & Hold" bot challenge and email verification. Now \`manual\`.
 - **Andrews Wharton**: added to \`brokers.js\` as \`manual\` (Oct 2026). It came from the Markup dataset, and the generic runner submitted the marketing sign-up form on its homepage as if it were an opt-out. The explicit entry keeps the generic runner off that host; the real opt-out is Stirista's portal at unsubscribe.stirista.com.
 - **ClustrMaps**: removed from \`brokers.js\` (Oct 2026). Its own DNS points clustrmaps.com at 127.0.0.1 (since about Sep 2026), so the site is unreachable everywhere; the domain is still registered and may return.
