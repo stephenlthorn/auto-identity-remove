@@ -6,7 +6,7 @@
 
 The last check ran on 2026-12-07, from the weekly GitHub Actions job (a data centre address).
 
-**18 ok, 3 drifted, 19 blocked, 0 dead, 2 error** out of 42 brokers with a page to check; 5 n/a (email brokers have no page).
+**18 ok, 2 drifted, 21 blocked, 0 dead, 1 error** out of 42 brokers with a page to check; 5 n/a (email brokers have no page).
 
 ## Health labels
 
@@ -63,10 +63,10 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 | MyLife | search-form | yes | blocked | 2026-12-07 | no | yes (not checked) |
 | Nuwber | search-form | no | blocked | 2026-12-07 | no | yes (not checked) |
 | FamilyTreeNow | direct-form | yes | blocked | 2026-12-07 | no | no |
-| CheckPeople | direct-form | no | ok | 2026-12-07 | no | no |
+| CheckPeople | direct-form | no | blocked | 2026-12-07 | no | no |
 | ThatsThem | direct-form | no | blocked | 2026-12-07 | no | no |
 | USPhonebook | direct-form | yes | ok | 2026-12-07 | yes | yes (2026-11-17) |
-| SmartBackgroundChecks | direct-form | no | drifted | 2026-12-07 | no | no |
+| SmartBackgroundChecks | direct-form | no | blocked | 2026-12-07 | no | no |
 | SearchPeopleFree | direct-form | no | blocked | 2026-12-07 | no | no |
 | PeopleSearchNow | direct-form | no | drifted | 2026-12-07 | no | no |
 | InfoTracer | email | n/a | n/a | 2026-12-07 | no | no |
@@ -90,7 +90,7 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 | Truecaller | manual | n/a | ok | 2026-12-07 | no | no |
 | Sync.ME | direct-form | yes | ok | 2026-12-07 | yes | no |
 | CallApp | direct-form | no | ok | 2026-12-07 | no | no |
-| NumLookup | direct-form | no | error | 2026-12-07 | yes | no |
+| NumLookup | direct-form | no | ok | 2026-12-07 | yes | no |
 | Hiya | email | n/a | n/a | 2026-12-07 | no | no |
 | Eyecon | email | n/a | n/a | 2026-12-07 | no | no |
 | National Do Not Call Registry | manual | n/a | ok | 2026-12-07 | yes | no |
