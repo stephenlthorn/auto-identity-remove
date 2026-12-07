@@ -25,8 +25,8 @@ const { parseWatcherArgs, ArgError } = require('../lib/args');
 const { createSandbox, runWatcher } = require('./helpers/watcher-sandbox');
 
 const PRELOAD = path.join(__dirname, 'helpers', 'cli2-preload.js');
-const BOGUS_BROKERS = ['ThatsThem', 'SearchPeopleFree', 'PeopleSearchNow', 'InfoTracer'];
-const EMAIL_BROKERS = ['Spokeo (email)', 'Hiya', 'Eyecon', 'Pipl'];
+const BOGUS_BROKERS = ['ThatsThem', 'SearchPeopleFree', 'PeopleSearchNow'];
+const EMAIL_BROKERS = ['Spokeo (email)', 'Hiya', 'Eyecon', 'Pipl', 'InfoTracer'];
 
 async function inSandbox(fn) {
   const sandbox = createSandbox();
@@ -62,8 +62,8 @@ test('--only X --pollute sends noise to X alone', async () => {
 test('--skip X --pollute leaves X out of the noise', async () => {
   await inSandbox(async (sandbox) => {
     const r = await runWatcher(sandbox, ['--skip', 'ThatsThem', '--pollute', '1', '--dry-run'], { timeoutMs: 120000 });
-    assert.match(r.stdout, /Noise mode - submitting 1 bogus record\(s\) to 3 broker\(s\)/);
-    assert.deepEqual(mentions(noiseLines(r.stdout).join('\n'), BOGUS_BROKERS).sort(), ['InfoTracer', 'PeopleSearchNow', 'SearchPeopleFree']);
+    assert.match(r.stdout, /Noise mode - submitting 1 bogus record\(s\) to 2 broker\(s\)/);
+    assert.deepEqual(mentions(noiseLines(r.stdout).join('\n'), BOGUS_BROKERS).sort(), ['PeopleSearchNow', 'SearchPeopleFree']);
   });
 });
 
@@ -79,7 +79,7 @@ test('--only with no acceptsBogus broker in it says the filter left nothing, and
 test('--pollute with no filter still goes to every acceptsBogus broker', async () => {
   await inSandbox(async (sandbox) => {
     const r = await runWatcher(sandbox, ['--pollute', '1', '--dry-run'], { timeoutMs: 120000 });
-    assert.match(r.stdout, /Noise mode - submitting 1 bogus record\(s\) to 4 broker\(s\)/);
+    assert.match(r.stdout, /Noise mode - submitting 1 bogus record\(s\) to 3 broker\(s\)/);
     assert.deepEqual(mentions(noiseLines(r.stdout).join('\n'), BOGUS_BROKERS).sort(), [...BOGUS_BROKERS].sort());
   });
 });
@@ -98,15 +98,15 @@ test('--know --only Hiya mails one broker, not every email broker', async () => 
 test('--know --skip Hiya mails the other email brokers only', async () => {
   await inSandbox(async (sandbox) => {
     const r = await runWatcher(sandbox, ['--know', '--skip', 'Hiya', '--dry-run']);
-    assert.match(r.stdout, /3 email broker\(s\) x 2 person\(s\)/);
-    assert.deepEqual(mentions(r.stdout, EMAIL_BROKERS).sort(), ['Eyecon', 'Pipl', 'Spokeo (email)']);
+    assert.match(r.stdout, /4 email broker\(s\) x 2 person\(s\)/);
+    assert.deepEqual(mentions(r.stdout, EMAIL_BROKERS).sort(), ['Eyecon', 'InfoTracer', 'Pipl', 'Spokeo (email)']);
   });
 });
 
 test('--know with no filter is unchanged: every email broker', async () => {
   await inSandbox(async (sandbox) => {
     const r = await runWatcher(sandbox, ['--know', '--dry-run']);
-    assert.match(r.stdout, /4 email broker\(s\) x 2 person\(s\)/);
+    assert.match(r.stdout, /5 email broker\(s\) x 2 person\(s\)/);
   });
 });
 

@@ -641,7 +641,7 @@ This tool covers 500+ data brokers in two tiers:
 
 | Tier | Count | Confidence |
 |---|---|---|
-| **Explicit brokers** ([STATUS.md](STATUS.md)) | 48 | Hand-mapped with specific selectors. **None are currently marked `verified`** - the selectors compile and were correct when written, but none has been re-tested against the live site recently, so any of them may have drifted. |
+| **Explicit brokers** ([STATUS.md](STATUS.md)) | 47 | Hand-mapped with specific selectors. **None are currently marked `verified`** - the selectors compile and were correct when written, but none has been re-tested against the live site recently, so any of them may have drifted. |
 | **Generic runner** | ~490 | Best-effort heuristic - tries 4 strategies (Do Not Sell click, OneTrust/TrustArc, generic form, DSAR link). Many succeed; some fail silently. |
 
 Be skeptical of the counts this tool prints. Broker sites change their DOM
@@ -670,22 +670,22 @@ If you want to know exactly which brokers are hand-verified vs heuristic, see [S
 | BeenVerified | Opt-out search form |
 | Intelius | Direct opt-out form |
 | PeopleFinders | Direct opt-out form |
-| PeopleSmart | Direct opt-out form |
+| PeopleSmart | Manual (opt-out search behind a bot check) |
 | MyLife | Search → opt-out |
 | Nuwber | Search → removal form |
 | FamilyTreeNow | Direct opt-out form |
-| CheckPeople | Direct opt-out form |
+| CheckPeople | Email suppression form (then a verification link) |
 | ThatsThem | Direct opt-out form |
 | USPhonebook | Direct opt-out form (also searchable by `aidr scan`) |
 | SmartBackgroundChecks | Direct opt-out form |
 | SearchPeopleFree | Direct opt-out form |
 | PeopleSearchNow | Direct opt-out form |
-| InfoTracer | Direct opt-out form |
+| InfoTracer | Email to privacy@infotracer.com |
 | SocialCatfish | Direct opt-out form |
 | NationalPublicData | Direct opt-out form |
-| PrivateRecords | Direct opt-out form |
-| **Acxiom** | Direct form (feeds dozens of downstream brokers) |
-| **LexisNexis** | Direct form (legal/financial data) |
+| PrivateRecords | Direct removal form |
+| **Acxiom** | Manual (multi-step OneTrust request; feeds dozens of downstream brokers) |
+| **LexisNexis** | Manual (multi-step portal or mailed form; legal/financial data) |
 | **ZoomInfo** | Direct form (B2B professional data) |
 | **Clearbit** | Direct form (B2B enrichment data) |
 | Andrews Wharton | Manual (Stirista opt-out portal) |
@@ -1014,7 +1014,7 @@ Each fake record uses:
 - A 10-digit phone with an area code valid for the fake state
 - A randomised `firstname.lastname+XXXXXX@gmail.com` email
 
-Only brokers tagged `acceptsBogus: true` in `brokers.js` will receive noise submissions. Currently tagged: ThatsThem, SearchPeopleFree, PeopleSearchNow, InfoTracer, SocialCatfish. These are direct-form brokers with no SSN/DOB gate.
+Only brokers tagged `acceptsBogus: true` in `brokers.js` will receive noise submissions. Currently tagged: ThatsThem, SearchPeopleFree, PeopleSearchNow. These are direct-form brokers with no SSN/DOB gate.
 
 **Regular opt-outs run first** - noise submissions happen after the normal run. The `--pollute` flag has no effect on your real opt-out submissions.
 

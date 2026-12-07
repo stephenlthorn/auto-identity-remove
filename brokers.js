@@ -335,12 +335,14 @@ function buildBrokers(person) {
   },
 
   {
+    // Checked 2026-12-05 (#33): peoplesmart.com is now a B2B contact-data
+    // site and /optout-go redirects to its help page. The privacy policy's
+    // "Opt-Out" link is /svc/optout/search/contact_optouts, behind a
+    // Cloudflare challenge. Same owner as BeenVerified (The Lifetime Value Co).
     name: 'PeopleSmart',
-    method: 'direct-form',
-    optOutUrl: 'https://www.peoplesmart.com/optout-go',
-    formFields: { 'input[name="firstName"]': F, 'input[name="lastName"]': L, 'input[type="email"]': E, 'select[name="state"]': ST },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
+    method: 'manual',
+    optOutUrl: 'https://www.peoplesmart.com/svc/optout/search/contact_optouts',
+    notes: 'Pass the security check, search for your name or email, select your record and request the opt-out, then click the link in the confirmation email. Questions: support@peoplesmart.com.',
     priority: 1,
   },
 
@@ -385,12 +387,16 @@ function buildBrokers(person) {
   },
 
   {
+    // Checked 2026-12-05 (#27): /opt-out is now a "Suppression Center" that
+    // takes an email and sends a verification link. The name fields on the
+    // page belong to the hidden header search, not the opt-out. The consent
+    // box is a visually hidden input: ticking its label enables Continue.
     name: 'CheckPeople',
     method: 'direct-form',
-    // Their /opt-out page redirects - use the search-based removal flow instead
-    optOutUrl: `https://checkpeople.com/opt-out?firstName=${enc(F)}&lastName=${enc(L)}&state=${ST}`,
-    formFields: { 'input[name*="first" i]': F, 'input[name*="last" i]': L, 'input[type="email"]': E, 'select[name*="state" i]': ST },
-    submitSelector: 'button[type="submit"]',
+    optOutUrl: 'https://checkpeople.com/opt-out',
+    preClickSelector: 'label.cp-auto-optout__checkbox-container:has(#acknowledge)',
+    formFields: { '#requestorEmail': E },
+    submitSelector: 'button[type="submit"]:has-text("Continue")',
     captchaLikely: false,
     priority: 2,
   },
@@ -477,24 +483,26 @@ function buildBrokers(person) {
   },
 
   {
+    // Checked 2026-12-05 (#30): /optout/ has no form any more. Its "Do Not
+    // Sell or Share" page says removal from search results is by email to
+    // privacy@infotracer.com with first name, last name, state and city.
+    // No longer acceptsBogus: noise mode must never send email.
     name: 'InfoTracer',
-    method: 'direct-form',
-    optOutUrl: 'https://infotracer.com/optout/',
-    formFields: { 'input[name*="first" i]': F, 'input[name*="last" i]': L, 'input[type="email"]': E },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
+    method: 'email',
+    emailTo: 'privacy@infotracer.com',
     priority: 2,
-    // No SSN/DOB gate - safe to submit arbitrary name/email for noise mode
-    acceptsBogus: true,
   },
 
   {
+    // Checked 2026-12-05 (#35): the request form now has first and last name
+    // fields and a state <select>. The newsletter box further down also has a
+    // name="email" field and a submit button, hence the ids and the button text.
     name: 'SocialCatfish',
     method: 'direct-form',
-    optOutUrl: 'https://socialcatfish.com/opt-out/',
-    formFields: { [fullNameInput('name')]: N, 'input[name*="email" i]': E },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
+    optOutUrl: 'https://socialcatfish.com/opt-out/?id=request_optout',
+    formFields: { '#first-name': F, '#last-name': L, '#email': E, '#ccpa_state': ST },
+    submitSelector: 'button[type="submit"]:has-text("Submit Now")',
+    captchaLikely: true,
     priority: 2,
   },
 
@@ -517,11 +525,15 @@ function buildBrokers(person) {
   // (added so the generic runner's BADBOOL copy stops retrying it).
 
   {
+    // Checked 2026-12-05 (#34): the page now holds two forms. The default one
+    // only stops sale/sharing and leaves the listing up; ?type=removal opens
+    // the one that removes it (name, city, zip, state, contact email, then one
+    // confirmation click in an email).
     name: 'PrivateRecords',
     method: 'direct-form',
-    optOutUrl: 'https://www.privaterecords.net/api/helper/optOutLight/search',
-    formFields: { 'input[name*="first" i]': F, 'input[name*="last" i]': L, 'input[type="email"]': E },
-    submitSelector: 'button[type="submit"]',
+    optOutUrl: 'https://www.privaterecords.net/api/helper/optOutLight/search?type=removal',
+    formFields: { '#first': F, '#last': L, '#city': C, '#zip': Z, '#state': ST, '#contact-email': E },
+    submitSelector: '#submit-btn',
     captchaLikely: false,
     priority: 2,
   },
@@ -530,22 +542,23 @@ function buildBrokers(person) {
   // These feed many smaller sites - highest leverage opt-outs
 
   {
+    // Checked 2026-12-05 (#26): the old isapps form redirects to
+    // acxiom.com/optout/, which links out to OneTrust request forms with
+    // several steps and identity verification.
     name: 'Acxiom',
-    method: 'direct-form',
-    optOutUrl: 'https://isapps.acxiom.com/optout/optout.aspx',
-    formFields: { 'input[name*="first" i]': F, 'input[name*="last" i]': L, 'input[type="email"]': E, 'input[name*="zip" i]': Z },
-    submitSelector: 'input[type="submit"],button[type="submit"]',
-    captchaLikely: false,
+    method: 'manual',
+    optOutUrl: 'https://www.acxiom.com/optout/',
+    notes: 'Under "Do Not Sell My Personal Information", click CLICK HERE to open the Acxiom request form (OneTrust). Pick the opt-out request, enter your name, email and current address, then confirm the verification email Acxiom sends.',
     priority: 1,
   },
 
   {
+    // Checked 2026-12-05 (#31): optout.lexisnexis.com redirects to an
+    // information page; the request itself is a multi-step portal form.
     name: 'LexisNexis',
-    method: 'direct-form',
-    optOutUrl: 'https://optout.lexisnexis.com/',
-    formFields: { 'input[name*="first" i]': F, 'input[name*="last" i]': L, 'input[type="email"]': E, 'input[name*="zip" i]': Z },
-    submitSelector: 'button[type="submit"],input[type="submit"]',
-    captchaLikely: false,
+    method: 'manual',
+    optOutUrl: 'https://consumer.risk.lexisnexis.com/optrequest',
+    notes: 'Choose "Direct Marketing" (and the prescreen list if you want), fill in your name, current and prior addresses, date of birth and email, and submit. A printable form (consumer.risk.lexisnexis.com/img/Opt_Out_Form.pdf) can be mailed instead.',
     priority: 1,
   },
 
@@ -650,26 +663,20 @@ function buildBrokers(person) {
   },
 
   {
-    // URL updated 2026-10-23: old /privacy/data-subject-rights-request
-    // returned 404. Confirmed-live replacement is legal.epsilon.com/dsr/.
+    // Checked 2026-12-05 (#29): the request form only appears after a
+    // country and a region are picked, and sits behind an invisible
+    // reCAPTCHA. US consumers can also call +1-866-267-3861.
     name: 'Epsilon',
-    method: 'direct-form',
+    method: 'manual',
     optOutUrl: 'https://legal.epsilon.com/dsr/',
-    formFields: { 'input[name*="first" i]': F, 'input[name*="last" i]': L, 'input[type="email"]': E },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
+    notes: 'Pick United States and your state, choose the "Do Not Sell/Share" and "Delete" requests, fill in your name, address and email, and submit. Or call +1-866-267-3861.',
     priority: 2,
   },
 
-  {
-    name: 'Oracle Data Cloud',
-    method: 'direct-form',
-    optOutUrl: 'https://datacloudoptout.oracle.com/',
-    formFields: { 'input[type="email"]': E },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
-    priority: 2,
-  },
+  // Oracle Data Cloud removed 2026-12-05 (#32): Oracle shut down Oracle
+  // Advertising (its data cloud) on 2024-09-30, and datacloudoptout.oracle.com
+  // now redirects to an "Oracle Advertising End-of-Life" contracts page. There
+  // is no data left to opt out of.
 
   {
     // URL updated 2026-10-23: old /privacy/opt-out/ returned 404. Confirmed
@@ -696,12 +703,13 @@ function buildBrokers(person) {
   },
 
   {
+    // Checked 2026-12-05 (#28): the privacy policy links to a separate
+    // request form that requires a street address and a phone number, which
+    // config.json does not hold, plus a "Privacy Choice" and an attestation.
     name: 'DataAxle',
-    method: 'direct-form',
-    optOutUrl: 'https://www.data-axle.com/privacy-policy/#optout',
-    formFields: { 'input[name*="first" i]': F, 'input[name*="last" i]': L, 'input[type="email"]': E, 'input[name*="zip" i]': Z },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
+    method: 'manual',
+    optOutUrl: 'https://www.data-axle.com/privacy-rights-request/',
+    notes: 'Fill in your name, street address, email and phone, set Privacy Choice to "Request to delete" (submit again with "Request to opt out of sale/sharing" if you want both), tick the attestation and submit. Data Axle may contact you to verify your identity.',
     priority: 2,
   },
 
