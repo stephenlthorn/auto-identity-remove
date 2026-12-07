@@ -93,3 +93,48 @@ for (const [name, url] of Object.entries(MANUAL)) {
 test('Oracle Data Cloud is gone: Oracle Advertising shut down', () => {
   assert.equal(find('Oracle Data Cloud'), undefined);
 });
+
+// The 2026-12-07 check opened #37-#39. All three sites moved to the same
+// two-step template USPhonebook already uses: first name, last name, email and
+// an "I authorize" box, a CAPTCHA, then a link by email to the real form.
+
+test('FastPeopleSearch asks for the subject, first and last name, email and consent', () => {
+  const b = find('FastPeopleSearch');
+  assert.equal(b.optOutUrl, 'https://www.fastpeoplesearch.com/optout');
+  assert.deepEqual(b.formFields, {
+    '#optout-start select[name="am"]': 'subject',
+    '#firstname': 'Jane',
+    '#lastname': 'Sample',
+    '#optout-start #email': 'jane@example.com',
+    '#optout-start input[name="legal"]': 'yes',
+  });
+  assert.equal(b.submitSelector, '#optout-start button[type="submit"]');
+  assert.equal(b.captchaLikely, true);
+});
+
+test('PeopleSearchNow uses the subject fields and takes no noise', () => {
+  const b = find('PeopleSearchNow');
+  assert.equal(b.optOutUrl, 'https://www.peoplesearchnow.com/opt-out');
+  assert.deepEqual(b.formFields, {
+    '#subject-firstname': 'Jane',
+    '#subject-lastname': 'Sample',
+    '#subject-email': 'jane@example.com',
+    '#agreement': 'yes',
+  });
+  assert.equal(b.submitSelector, '#BRP');
+  assert.equal(b.captchaLikely, true);
+  assert.equal(b.acceptsBogus, undefined);
+});
+
+test('SmartBackgroundChecks uses the /remove form', () => {
+  const b = find('SmartBackgroundChecks');
+  assert.equal(b.optOutUrl, 'https://www.smartbackgroundchecks.com/remove');
+  assert.deepEqual(b.formFields, {
+    '#subject_fn': 'Jane',
+    '#subject_ln': 'Sample',
+    '#subject_email': 'jane@example.com',
+    '#confirm_authorize': 'yes',
+  });
+  assert.equal(b.submitSelector, 'form:has(#subject_fn) button[type="submit"]');
+  assert.equal(b.captchaLikely, true);
+});

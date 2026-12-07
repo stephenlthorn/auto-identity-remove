@@ -11,6 +11,7 @@ A release is cut by bumping `version` in `package.json` on main. The section her
   - **InfoTracer** has no opt-out form any more and is now an email broker (privacy@infotracer.com). It no longer receives `--pollute` noise.
   - **PeopleSmart, Acxiom, LexisNexis, Epsilon and DataAxle** are now `manual`: their opt-outs moved behind bot checks, multi-step OneTrust portals, a CAPTCHA, or fields config.json does not hold. Each has the steps in its notes.
   - **Oracle Data Cloud is removed.** Oracle shut down Oracle Advertising in September 2024 and the opt-out host now redirects to an end-of-life page. `brokers.js` lists 47 explicit brokers.
+- **FastPeopleSearch, PeopleSearchNow and SmartBackgroundChecks updated** (#37-#39), after the 2026-12-07 health check. All three moved to the same two-step form USPhonebook uses: first and last name, email and an authorize box behind a CAPTCHA, then a verification link by email. SmartBackgroundChecks' opt-out is now at `/remove`. PeopleSearchNow no longer receives `--pollute` noise: noise addresses cannot receive the verification link, so a bogus request would stop there.
 
 ## 2.2.0 - 2026-11-17
 

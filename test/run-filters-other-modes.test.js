@@ -25,7 +25,7 @@ const { parseWatcherArgs, ArgError } = require('../lib/args');
 const { createSandbox, runWatcher } = require('./helpers/watcher-sandbox');
 
 const PRELOAD = path.join(__dirname, 'helpers', 'cli2-preload.js');
-const BOGUS_BROKERS = ['ThatsThem', 'SearchPeopleFree', 'PeopleSearchNow'];
+const BOGUS_BROKERS = ['ThatsThem', 'SearchPeopleFree'];
 const EMAIL_BROKERS = ['Spokeo (email)', 'Hiya', 'Eyecon', 'Pipl', 'InfoTracer'];
 
 async function inSandbox(fn) {
@@ -62,8 +62,8 @@ test('--only X --pollute sends noise to X alone', async () => {
 test('--skip X --pollute leaves X out of the noise', async () => {
   await inSandbox(async (sandbox) => {
     const r = await runWatcher(sandbox, ['--skip', 'ThatsThem', '--pollute', '1', '--dry-run'], { timeoutMs: 120000 });
-    assert.match(r.stdout, /Noise mode - submitting 1 bogus record\(s\) to 2 broker\(s\)/);
-    assert.deepEqual(mentions(noiseLines(r.stdout).join('\n'), BOGUS_BROKERS).sort(), ['PeopleSearchNow', 'SearchPeopleFree']);
+    assert.match(r.stdout, /Noise mode - submitting 1 bogus record\(s\) to 1 broker\(s\)/);
+    assert.deepEqual(mentions(noiseLines(r.stdout).join('\n'), BOGUS_BROKERS), ['SearchPeopleFree']);
   });
 });
 
@@ -79,7 +79,7 @@ test('--only with no acceptsBogus broker in it says the filter left nothing, and
 test('--pollute with no filter still goes to every acceptsBogus broker', async () => {
   await inSandbox(async (sandbox) => {
     const r = await runWatcher(sandbox, ['--pollute', '1', '--dry-run'], { timeoutMs: 120000 });
-    assert.match(r.stdout, /Noise mode - submitting 1 bogus record\(s\) to 3 broker\(s\)/);
+    assert.match(r.stdout, /Noise mode - submitting 1 bogus record\(s\) to 2 broker\(s\)/);
     assert.deepEqual(mentions(noiseLines(r.stdout).join('\n'), BOGUS_BROKERS).sort(), [...BOGUS_BROKERS].sort());
   });
 });

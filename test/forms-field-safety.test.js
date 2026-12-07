@@ -175,8 +175,7 @@ const brokerNamed = (list, name) => list.find(b => b.name === name);
 // ── BRK-8: the full name never lands in firstname / lastname / company / user ──
 
 const FULL_NAME_BROKERS = [
-  'FastPeopleSearch', 'TruePeopleSearch', 'ThatsThem',
-  'SearchPeopleFree', 'PeopleSearchNow',
+  'TruePeopleSearch', 'ThatsThem', 'SearchPeopleFree',
 ];
 
 // DOM order is deliberate: every wrong match comes BEFORE the real field, which
