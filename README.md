@@ -162,7 +162,8 @@ which of your details went in each. It prints the NAME of the detail, never the 
 
 ```
    fields for FastPeopleSearch:
-     optout_name <- full name
+     firstname <- first name
+     lastname <- last name
      email <- masked email
 ```
 
@@ -665,7 +666,7 @@ If you want to know exactly which brokers are hand-verified vs heuristic, see [S
 |------|--------|
 | Spokeo | Search → find listing → opt-out form |
 | WhitePages | Search → find listing → suppression form |
-| FastPeopleSearch | Search → opt-out form |
+| FastPeopleSearch | Search → opt-out form (CAPTCHA, then a verification link) |
 | TruePeopleSearch | Direct opt-out form |
 | BeenVerified | Opt-out search form |
 | Intelius | Direct opt-out form |
@@ -677,9 +678,9 @@ If you want to know exactly which brokers are hand-verified vs heuristic, see [S
 | CheckPeople | Email suppression form (then a verification link) |
 | ThatsThem | Direct opt-out form |
 | USPhonebook | Direct opt-out form (also searchable by `aidr scan`) |
-| SmartBackgroundChecks | Direct opt-out form |
+| SmartBackgroundChecks | Direct opt-out form (CAPTCHA, then a verification link) |
 | SearchPeopleFree | Direct opt-out form |
-| PeopleSearchNow | Direct opt-out form |
+| PeopleSearchNow | Direct opt-out form (CAPTCHA, then a verification link) |
 | InfoTracer | Email to privacy@infotracer.com |
 | SocialCatfish | Direct opt-out form |
 | NationalPublicData | Direct opt-out form |
@@ -1014,7 +1015,7 @@ Each fake record uses:
 - A 10-digit phone with an area code valid for the fake state
 - A randomised `firstname.lastname+XXXXXX@gmail.com` email
 
-Only brokers tagged `acceptsBogus: true` in `brokers.js` will receive noise submissions. Currently tagged: ThatsThem, SearchPeopleFree, PeopleSearchNow. These are direct-form brokers with no SSN/DOB gate.
+Only brokers tagged `acceptsBogus: true` in `brokers.js` will receive noise submissions. Currently tagged: ThatsThem, SearchPeopleFree. These are direct-form brokers with no SSN/DOB gate.
 
 **Regular opt-outs run first** - noise submissions happen after the normal run. The `--pollute` flag has no effect on your real opt-out submissions.
 

@@ -68,8 +68,10 @@ test('a blank person left by the dashboard Save does not blank the default list'
 
 test('a blank person is ignored even when persons is absent', () => {
   const brokers = loadBrokersWithConfig({ person: BLANK });
-  // '#agreement': 'yes' on USPhonebook is a constant, not person data.
-  const values = brokers.flatMap(b => Object.values(b.formFields || {})).filter(v => v !== 'yes');
+  // 'yes' (consent boxes) and 'subject' (FastPeopleSearch's "I am" select) are
+  // constants, not person data.
+  const CONSTANTS = new Set(['yes', 'subject']);
+  const values = brokers.flatMap(b => Object.values(b.formFields || {})).filter(v => !CONSTANTS.has(v));
   assert.ok(values.every(v => v === '' || v === undefined), 'no value is invented from a blank person');
 });
 

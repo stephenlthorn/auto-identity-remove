@@ -54,7 +54,7 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 |---|---|---|---|---|---|---|
 | Spokeo | search-form | no | blocked | 2026-12-07 | yes | yes (not checked) |
 | WhitePages | search-form | no | blocked | 2026-12-07 | yes | yes (not checked) |
-| FastPeopleSearch | search-form | no | drifted | 2026-12-07 | yes | yes (not checked) |
+| FastPeopleSearch | search-form | yes | drifted | 2026-12-07 | yes | yes (not checked) |
 | TruePeopleSearch | direct-form | no | blocked | 2026-12-07 | yes | no |
 | BeenVerified | direct-form | yes | blocked | 2026-12-07 | yes | no |
 | Intelius | direct-form | no | blocked | 2026-12-07 | no | no |
@@ -66,9 +66,9 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 | CheckPeople | direct-form | no | blocked | 2026-12-07 | no | no |
 | ThatsThem | direct-form | no | blocked | 2026-12-07 | no | no |
 | USPhonebook | direct-form | yes | ok | 2026-12-07 | yes | yes (2026-11-17) |
-| SmartBackgroundChecks | direct-form | no | blocked | 2026-12-07 | no | no |
+| SmartBackgroundChecks | direct-form | yes | blocked | 2026-12-07 | no | no |
 | SearchPeopleFree | direct-form | no | blocked | 2026-12-07 | no | no |
-| PeopleSearchNow | direct-form | no | drifted | 2026-12-07 | no | no |
+| PeopleSearchNow | direct-form | yes | drifted | 2026-12-07 | no | no |
 | InfoTracer | email | n/a | n/a | 2026-12-07 | no | no |
 | SocialCatfish | direct-form | yes | ok | 2026-12-07 | no | no |
 | NationalPublicData | direct-form | no | blocked | 2026-12-07 | no | no |

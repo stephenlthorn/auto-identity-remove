@@ -264,10 +264,20 @@ function buildBrokers(person) {
     listingPattern: /fastpeoplesearch\.com\/name\//i,
     searchNeeds: ['firstName', 'lastName', 'state'],
     lastName: L,
+    // Checked 2026-12-07 (#37): first and last name, email, an "I am" select
+    // and an authorize box, then a Turnstile CAPTCHA and a link by email to
+    // the real opt-out form. The page also has search forms, so the selectors
+    // are scoped to #optout-start.
     optOutUrl: 'https://www.fastpeoplesearch.com/optout',
-    formFields: { [`input[id="optout_name"],${fullNameInput('name')}`]: N, 'input[type="email"]': E },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
+    formFields: {
+      '#optout-start select[name="am"]': 'subject',
+      '#firstname': F,
+      '#lastname': L,
+      '#optout-start #email': E,
+      '#optout-start input[name="legal"]': 'yes',
+    },
+    submitSelector: '#optout-start button[type="submit"]',
+    captchaLikely: true,
     priority: 1,
     usOnly: true,
   },
@@ -451,10 +461,18 @@ function buildBrokers(person) {
   {
     name: 'SmartBackgroundChecks',
     method: 'direct-form',
-    optOutUrl: 'https://www.smartbackgroundchecks.com/optout',
-    formFields: { 'input[name*="first" i]': F, 'input[name*="last" i]': L, 'input[type="email"]': E, 'select[name*="state" i]': ST },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
+    // Checked 2026-12-07 (#39): /optout redirects to /remove. First and last
+    // name, email and an authorize box, a reCAPTCHA, then a link by email to
+    // the real opt-out form.
+    optOutUrl: 'https://www.smartbackgroundchecks.com/remove',
+    formFields: {
+      '#subject_fn': F,
+      '#subject_ln': L,
+      '#subject_email': E,
+      '#confirm_authorize': 'yes',
+    },
+    submitSelector: 'form:has(#subject_fn) button[type="submit"]',
+    captchaLikely: true,
     priority: 2,
   },
 
@@ -473,13 +491,21 @@ function buildBrokers(person) {
   {
     name: 'PeopleSearchNow',
     method: 'direct-form',
+    // Checked 2026-12-07 (#38): the same form as USPhonebook. First and last
+    // name, email and an authorize box, a Turnstile CAPTCHA, then a link by
+    // email to the real opt-out form. No longer acceptsBogus: noise addresses
+    // are undeliverable on purpose, so a bogus request never gets past the
+    // email step and would only spend a CAPTCHA.
     optOutUrl: 'https://www.peoplesearchnow.com/opt-out',
-    formFields: { [fullNameInput('name')]: N, 'input[name*="email" i]': E },
-    submitSelector: 'button[type="submit"]',
-    captchaLikely: false,
+    formFields: {
+      '#subject-firstname': F,
+      '#subject-lastname': L,
+      '#subject-email': E,
+      '#agreement': 'yes',
+    },
+    submitSelector: '#BRP',
+    captchaLikely: true,
     priority: 2,
-    // No SSN/DOB gate - safe to submit arbitrary name/email for noise mode
-    acceptsBogus: true,
   },
 
   {
