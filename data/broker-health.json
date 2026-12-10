@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-07T17:39:10.419Z",
+  "checkedAt": "2026-12-10T14:15:48.998Z",
   "runner": "ci",
   "summary": {
-    "ok": 18,
-    "drifted": 2,
+    "ok": 20,
+    "drifted": 0,
     "blocked": 21,
     "dead": 0,
     "error": 1,
@@ -14,289 +14,283 @@
     "Spokeo": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:20.040Z",
+      "checkedAt": "2026-12-10T14:14:05.819Z",
       "previousStatus": "blocked"
     },
     "WhitePages": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:23.926Z",
+      "checkedAt": "2026-12-10T14:14:09.700Z",
       "previousStatus": "blocked"
     },
     "FastPeopleSearch": {
-      "status": "drifted",
-      "detail": "1 of 3 selectors match nothing visible: input[id=\"optout_name\"],input[name*=\"name\" i]:not([name*=\"first\" i]):not([name*=\"last\" i]):not([name*=\"fname\" i]):not([name*=\"lname\" i]):not([name*=\"surname\" i]):not([name*=\"family\" i]):not([name*=\"given\" i]):not([name*=\"middle\" i]):not([name*=\"user\" i]):not([name*=\"nick\" i]):not([name*=\"company\" i]):not([name*=\"business\" i]):not([name*=\"organi\" i]):not([name*=\"file\" i]):not([name*=\"maiden\" i])",
-      "checkedAt": "2026-12-07T17:37:28.022Z",
-      "previousStatus": "drifted",
-      "missing": [
-        "input[id=\"optout_name\"],input[name*=\"name\" i]:not([name*=\"first\" i]):not([name*=\"last\" i]):not([name*=\"fname\" i]):not([name*=\"lname\" i]):not([name*=\"surname\" i]):not([name*=\"family\" i]):not([name*=\"given\" i]):not([name*=\"middle\" i]):not([name*=\"user\" i]):not([name*=\"nick\" i]):not([name*=\"company\" i]):not([name*=\"business\" i]):not([name*=\"organi\" i]):not([name*=\"file\" i]):not([name*=\"maiden\" i])"
-      ]
+      "status": "ok",
+      "detail": "the page loads and all 6 selectors match, a CAPTCHA is on the page",
+      "checkedAt": "2026-12-10T14:14:10.791Z",
+      "previousStatus": "drifted"
     },
     "TruePeopleSearch": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:32.075Z",
+      "checkedAt": "2026-12-10T14:14:14.833Z",
       "previousStatus": "blocked"
     },
     "BeenVerified": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:35.976Z",
+      "checkedAt": "2026-12-10T14:14:18.712Z",
       "previousStatus": "blocked"
     },
     "Intelius": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:39.850Z",
+      "checkedAt": "2026-12-10T14:14:22.587Z",
       "previousStatus": "blocked"
     },
     "PeopleFinders": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:43.754Z",
+      "checkedAt": "2026-12-10T14:14:26.494Z",
       "previousStatus": "blocked"
     },
     "PeopleSmart": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:44.632Z",
+      "checkedAt": "2026-12-10T14:14:27.371Z",
       "previousStatus": "blocked"
     },
     "MyLife": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:48.551Z",
+      "checkedAt": "2026-12-10T14:14:31.291Z",
       "previousStatus": "blocked"
     },
     "Nuwber": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:52.481Z",
+      "checkedAt": "2026-12-10T14:14:35.172Z",
       "previousStatus": "blocked"
     },
     "FamilyTreeNow": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:37:56.584Z",
+      "checkedAt": "2026-12-10T14:14:39.134Z",
       "previousStatus": "blocked"
     },
     "CheckPeople": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:00.600Z",
-      "previousStatus": "ok"
+      "checkedAt": "2026-12-10T14:14:43.098Z",
+      "previousStatus": "blocked"
     },
     "ThatsThem": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:04.463Z",
+      "checkedAt": "2026-12-10T14:14:46.934Z",
       "previousStatus": "blocked"
     },
     "USPhonebook": {
       "status": "ok",
       "detail": "the page loads and all 5 selectors match, a CAPTCHA is on the page",
-      "checkedAt": "2026-12-07T17:38:05.445Z",
+      "checkedAt": "2026-12-10T14:14:47.892Z",
       "previousStatus": "ok"
     },
     "SmartBackgroundChecks": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:09.330Z",
-      "previousStatus": "drifted"
+      "checkedAt": "2026-12-10T14:14:51.783Z",
+      "previousStatus": "blocked"
     },
     "SearchPeopleFree": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:13.219Z",
+      "checkedAt": "2026-12-10T14:14:55.663Z",
       "previousStatus": "blocked"
     },
     "PeopleSearchNow": {
-      "status": "drifted",
-      "detail": "1 of 3 selectors match nothing visible: input[name*=\"name\" i]:not([name*=\"first\" i]):not([name*=\"last\" i]):not([name*=\"fname\" i]):not([name*=\"lname\" i]):not([name*=\"surname\" i]):not([name*=\"family\" i]):not([name*=\"given\" i]):not([name*=\"middle\" i]):not([name*=\"user\" i]):not([name*=\"nick\" i]):not([name*=\"company\" i]):not([name*=\"business\" i]):not([name*=\"organi\" i]):not([name*=\"file\" i]):not([name*=\"maiden\" i])",
-      "checkedAt": "2026-12-07T17:38:17.248Z",
-      "previousStatus": "drifted",
-      "missing": [
-        "input[name*=\"name\" i]:not([name*=\"first\" i]):not([name*=\"last\" i]):not([name*=\"fname\" i]):not([name*=\"lname\" i]):not([name*=\"surname\" i]):not([name*=\"family\" i]):not([name*=\"given\" i]):not([name*=\"middle\" i]):not([name*=\"user\" i]):not([name*=\"nick\" i]):not([name*=\"company\" i]):not([name*=\"business\" i]):not([name*=\"organi\" i]):not([name*=\"file\" i]):not([name*=\"maiden\" i])"
-      ]
+      "status": "ok",
+      "detail": "the page loads and all 5 selectors match, a CAPTCHA is on the page",
+      "checkedAt": "2026-12-10T14:14:56.618Z",
+      "previousStatus": "drifted"
     },
     "InfoTracer": {
       "status": "n/a",
       "detail": "removal is an email, there is no page to check",
-      "checkedAt": "2026-12-07T17:38:17.998Z",
+      "checkedAt": "2026-12-10T14:14:57.368Z",
       "previousStatus": "n/a"
     },
     "SocialCatfish": {
       "status": "ok",
       "detail": "the page loads and all 5 selectors match, a CAPTCHA is on the page",
-      "checkedAt": "2026-12-07T17:38:18.934Z",
+      "checkedAt": "2026-12-10T14:14:58.112Z",
       "previousStatus": "ok"
     },
     "NationalPublicData": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:22.863Z",
+      "checkedAt": "2026-12-10T14:15:02.012Z",
       "previousStatus": "blocked"
     },
     "PrivateRecords": {
       "status": "ok",
       "detail": "the page loads and all 7 selectors match",
-      "checkedAt": "2026-12-07T17:38:23.906Z",
+      "checkedAt": "2026-12-10T14:15:03.067Z",
       "previousStatus": "ok"
     },
     "Acxiom": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:38:25.638Z",
+      "checkedAt": "2026-12-10T14:15:04.392Z",
       "previousStatus": "ok"
     },
     "LexisNexis": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked, a CAPTCHA is on the page",
-      "checkedAt": "2026-12-07T17:38:27.078Z",
+      "checkedAt": "2026-12-10T14:15:05.765Z",
       "previousStatus": "ok"
     },
     "ZoomInfo": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:27.947Z",
+      "checkedAt": "2026-12-10T14:15:06.640Z",
       "previousStatus": "blocked"
     },
     "Clearbit": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:38:29.277Z",
+      "checkedAt": "2026-12-10T14:15:07.794Z",
       "previousStatus": "ok"
     },
     "Andrews Wharton": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:38:31.019Z",
+      "checkedAt": "2026-12-10T14:15:09.595Z",
       "previousStatus": "ok"
     },
     "Addresses.com": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:34.923Z",
+      "checkedAt": "2026-12-10T14:15:13.490Z",
       "previousStatus": "blocked"
     },
     "AnyWho": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:38.757Z",
+      "checkedAt": "2026-12-10T14:15:17.330Z",
       "previousStatus": "blocked"
     },
     "TruthFinder": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:42.630Z",
+      "checkedAt": "2026-12-10T14:15:21.208Z",
       "previousStatus": "blocked"
     },
     "InstantCheckmate": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:46.529Z",
+      "checkedAt": "2026-12-10T14:15:25.096Z",
       "previousStatus": "blocked"
     },
     "Spokeo (email)": {
       "status": "n/a",
       "detail": "removal is an email, there is no page to check",
-      "checkedAt": "2026-12-07T17:38:47.280Z",
+      "checkedAt": "2026-12-10T14:15:25.846Z",
       "previousStatus": "n/a"
     },
     "Epsilon": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:38:47.484Z",
+      "checkedAt": "2026-12-10T14:15:26.080Z",
       "previousStatus": "ok"
     },
     "Equifax (marketing)": {
       "status": "error",
       "detail": "the page rendered no content, so the form could not be checked",
-      "checkedAt": "2026-12-07T17:38:52.495Z",
+      "checkedAt": "2026-12-10T14:15:31.008Z",
       "previousStatus": "error"
     },
     "Experian (marketing)": {
       "status": "blocked",
       "detail": "HTTP 403: the site refused this address",
-      "checkedAt": "2026-12-07T17:38:56.496Z",
+      "checkedAt": "2026-12-10T14:15:35.133Z",
       "previousStatus": "blocked"
     },
     "DataAxle": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked, a CAPTCHA is on the page",
-      "checkedAt": "2026-12-07T17:38:57.763Z",
+      "checkedAt": "2026-12-10T14:15:36.400Z",
       "previousStatus": "ok"
     },
     "Truecaller": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:38:58.892Z",
+      "checkedAt": "2026-12-10T14:15:37.478Z",
       "previousStatus": "ok"
     },
     "Sync.ME": {
       "status": "ok",
       "detail": "the page loads and all 4 selectors match",
-      "checkedAt": "2026-12-07T17:39:00.149Z",
+      "checkedAt": "2026-12-10T14:15:38.702Z",
       "previousStatus": "ok"
     },
     "CallApp": {
       "status": "ok",
       "detail": "the page loads and all 3 selectors match",
-      "checkedAt": "2026-12-07T17:39:01.916Z",
+      "checkedAt": "2026-12-10T14:15:40.435Z",
       "previousStatus": "ok"
     },
     "NumLookup": {
       "status": "ok",
       "detail": "the page loads and all 2 selectors match, a CAPTCHA is on the page",
-      "checkedAt": "2026-12-07T17:39:03.149Z",
-      "previousStatus": "error"
+      "checkedAt": "2026-12-10T14:15:41.752Z",
+      "previousStatus": "ok"
     },
     "Hiya": {
       "status": "n/a",
       "detail": "removal is an email, there is no page to check",
-      "checkedAt": "2026-12-07T17:39:03.900Z",
+      "checkedAt": "2026-12-10T14:15:42.503Z",
       "previousStatus": "n/a"
     },
     "Eyecon": {
       "status": "n/a",
       "detail": "removal is an email, there is no page to check",
-      "checkedAt": "2026-12-07T17:39:03.900Z",
+      "checkedAt": "2026-12-10T14:15:42.503Z",
       "previousStatus": "n/a"
     },
     "National Do Not Call Registry": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:39:04.990Z",
+      "checkedAt": "2026-12-10T14:15:43.620Z",
       "previousStatus": "ok"
     },
     "Spy Dialer": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked, a CAPTCHA is on the page",
-      "checkedAt": "2026-12-07T17:39:06.145Z",
+      "checkedAt": "2026-12-10T14:15:44.932Z",
       "previousStatus": "ok"
     },
     "Pipl": {
       "status": "n/a",
       "detail": "removal is an email, there is no page to check",
-      "checkedAt": "2026-12-07T17:39:06.896Z",
+      "checkedAt": "2026-12-10T14:15:45.683Z",
       "previousStatus": "n/a"
     },
     "Google - Results About You": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:39:07.362Z",
+      "checkedAt": "2026-12-10T14:15:46.079Z",
       "previousStatus": "ok"
     },
     "Google - Outdated Content": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:39:08.486Z",
+      "checkedAt": "2026-12-10T14:15:47.061Z",
       "previousStatus": "ok"
     },
     "CalPrivacy DROP": {
       "status": "ok",
       "detail": "the page answers; a manual broker's form is not checked",
-      "checkedAt": "2026-12-07T17:39:09.635Z",
+      "checkedAt": "2026-12-10T14:15:48.219Z",
       "previousStatus": "ok"
     }
   }

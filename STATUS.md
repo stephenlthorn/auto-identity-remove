@@ -4,9 +4,9 @@
 >
 > **Limits, plainly:** the check looks at the shape of the form. It never types, clicks or submits, so it cannot tell you whether a submission deletes anything. It cannot tell the real opt-out form from another form with the same fields on the page (a newsletter box with an email field and a submit button satisfies `input[type="email"]` plus `button[type="submit"]`). `aidr verify` is the check for that. And the weekly job runs from a data centre address that some sites refuse, so a page can be `blocked` here and fine from your home connection. `aidr doctor --brokers` runs the same check from your own machine.
 
-The last check ran on 2026-12-07, from the weekly GitHub Actions job (a data centre address).
+The last check ran on 2026-12-10, from the weekly GitHub Actions job (a data centre address).
 
-**18 ok, 2 drifted, 21 blocked, 0 dead, 1 error** out of 42 brokers with a page to check; 5 n/a (email brokers have no page).
+**20 ok, 0 drifted, 21 blocked, 0 dead, 1 error** out of 42 brokers with a page to check; 5 n/a (email brokers have no page).
 
 ## Health labels
 
@@ -52,53 +52,53 @@ If you encounter a broker that has changed its form, please file a GitHub issue 
 
 | Broker | Method | CAPTCHA | Health | Checked | US-only | Search step |
 |---|---|---|---|---|---|---|
-| Spokeo | search-form | no | blocked | 2026-12-07 | yes | yes (not checked) |
-| WhitePages | search-form | no | blocked | 2026-12-07 | yes | yes (not checked) |
-| FastPeopleSearch | search-form | yes | drifted | 2026-12-07 | yes | yes (not checked) |
-| TruePeopleSearch | direct-form | no | blocked | 2026-12-07 | yes | no |
-| BeenVerified | direct-form | yes | blocked | 2026-12-07 | yes | no |
-| Intelius | direct-form | no | blocked | 2026-12-07 | no | no |
-| PeopleFinders | direct-form | no | blocked | 2026-12-07 | no | no |
-| PeopleSmart | manual | n/a | blocked | 2026-12-07 | no | no |
-| MyLife | search-form | yes | blocked | 2026-12-07 | no | yes (not checked) |
-| Nuwber | search-form | no | blocked | 2026-12-07 | no | yes (not checked) |
-| FamilyTreeNow | direct-form | yes | blocked | 2026-12-07 | no | no |
-| CheckPeople | direct-form | no | blocked | 2026-12-07 | no | no |
-| ThatsThem | direct-form | no | blocked | 2026-12-07 | no | no |
-| USPhonebook | direct-form | yes | ok | 2026-12-07 | yes | yes (2026-11-17) |
-| SmartBackgroundChecks | direct-form | yes | blocked | 2026-12-07 | no | no |
-| SearchPeopleFree | direct-form | no | blocked | 2026-12-07 | no | no |
-| PeopleSearchNow | direct-form | yes | drifted | 2026-12-07 | no | no |
-| InfoTracer | email | n/a | n/a | 2026-12-07 | no | no |
-| SocialCatfish | direct-form | yes | ok | 2026-12-07 | no | no |
-| NationalPublicData | direct-form | no | blocked | 2026-12-07 | no | no |
-| PrivateRecords | direct-form | no | ok | 2026-12-07 | no | no |
-| Acxiom | manual | n/a | ok | 2026-12-07 | no | no |
-| LexisNexis | manual | n/a | ok | 2026-12-07 | no | no |
-| ZoomInfo | manual | n/a | blocked | 2026-12-07 | no | no |
-| Clearbit | manual | n/a | ok | 2026-12-07 | no | no |
-| Andrews Wharton | manual | n/a | ok | 2026-12-07 | no | no |
-| Addresses.com | direct-form | no | blocked | 2026-12-07 | no | no |
-| AnyWho | direct-form | no | blocked | 2026-12-07 | no | no |
-| TruthFinder | direct-form | no | blocked | 2026-12-07 | no | no |
-| InstantCheckmate | direct-form | no | blocked | 2026-12-07 | no | no |
-| Spokeo (email) | email | n/a | n/a | 2026-12-07 | no | no |
-| Epsilon | manual | n/a | ok | 2026-12-07 | no | no |
-| Equifax (marketing) | direct-form | no | error | 2026-12-07 | no | no |
-| Experian (marketing) | direct-form | no | blocked | 2026-12-07 | no | no |
-| DataAxle | manual | n/a | ok | 2026-12-07 | no | no |
-| Truecaller | manual | n/a | ok | 2026-12-07 | no | no |
-| Sync.ME | direct-form | yes | ok | 2026-12-07 | yes | no |
-| CallApp | direct-form | no | ok | 2026-12-07 | no | no |
-| NumLookup | direct-form | no | ok | 2026-12-07 | yes | no |
-| Hiya | email | n/a | n/a | 2026-12-07 | no | no |
-| Eyecon | email | n/a | n/a | 2026-12-07 | no | no |
-| National Do Not Call Registry | manual | n/a | ok | 2026-12-07 | yes | no |
-| Spy Dialer | manual | n/a | ok | 2026-12-07 | yes | no |
-| Pipl | email | n/a | n/a | 2026-12-07 | no | no |
-| Google - Results About You | manual | n/a | ok | 2026-12-07 | no | no |
-| Google - Outdated Content | manual | n/a | ok | 2026-12-07 | no | no |
-| CalPrivacy DROP | manual | n/a | ok | 2026-12-07 | no | no |
+| Spokeo | search-form | no | blocked | 2026-12-10 | yes | yes (not checked) |
+| WhitePages | search-form | no | blocked | 2026-12-10 | yes | yes (not checked) |
+| FastPeopleSearch | search-form | yes | ok | 2026-12-10 | yes | yes (not checked) |
+| TruePeopleSearch | direct-form | no | blocked | 2026-12-10 | yes | no |
+| BeenVerified | direct-form | yes | blocked | 2026-12-10 | yes | no |
+| Intelius | direct-form | no | blocked | 2026-12-10 | no | no |
+| PeopleFinders | direct-form | no | blocked | 2026-12-10 | no | no |
+| PeopleSmart | manual | n/a | blocked | 2026-12-10 | no | no |
+| MyLife | search-form | yes | blocked | 2026-12-10 | no | yes (not checked) |
+| Nuwber | search-form | no | blocked | 2026-12-10 | no | yes (not checked) |
+| FamilyTreeNow | direct-form | yes | blocked | 2026-12-10 | no | no |
+| CheckPeople | direct-form | no | blocked | 2026-12-10 | no | no |
+| ThatsThem | direct-form | no | blocked | 2026-12-10 | no | no |
+| USPhonebook | direct-form | yes | ok | 2026-12-10 | yes | yes (2026-11-17) |
+| SmartBackgroundChecks | direct-form | yes | blocked | 2026-12-10 | no | no |
+| SearchPeopleFree | direct-form | no | blocked | 2026-12-10 | no | no |
+| PeopleSearchNow | direct-form | yes | ok | 2026-12-10 | no | no |
+| InfoTracer | email | n/a | n/a | 2026-12-10 | no | no |
+| SocialCatfish | direct-form | yes | ok | 2026-12-10 | no | no |
+| NationalPublicData | direct-form | no | blocked | 2026-12-10 | no | no |
+| PrivateRecords | direct-form | no | ok | 2026-12-10 | no | no |
+| Acxiom | manual | n/a | ok | 2026-12-10 | no | no |
+| LexisNexis | manual | n/a | ok | 2026-12-10 | no | no |
+| ZoomInfo | manual | n/a | blocked | 2026-12-10 | no | no |
+| Clearbit | manual | n/a | ok | 2026-12-10 | no | no |
+| Andrews Wharton | manual | n/a | ok | 2026-12-10 | no | no |
+| Addresses.com | direct-form | no | blocked | 2026-12-10 | no | no |
+| AnyWho | direct-form | no | blocked | 2026-12-10 | no | no |
+| TruthFinder | direct-form | no | blocked | 2026-12-10 | no | no |
+| InstantCheckmate | direct-form | no | blocked | 2026-12-10 | no | no |
+| Spokeo (email) | email | n/a | n/a | 2026-12-10 | no | no |
+| Epsilon | manual | n/a | ok | 2026-12-10 | no | no |
+| Equifax (marketing) | direct-form | no | error | 2026-12-10 | no | no |
+| Experian (marketing) | direct-form | no | blocked | 2026-12-10 | no | no |
+| DataAxle | manual | n/a | ok | 2026-12-10 | no | no |
+| Truecaller | manual | n/a | ok | 2026-12-10 | no | no |
+| Sync.ME | direct-form | yes | ok | 2026-12-10 | yes | no |
+| CallApp | direct-form | no | ok | 2026-12-10 | no | no |
+| NumLookup | direct-form | no | ok | 2026-12-10 | yes | no |
+| Hiya | email | n/a | n/a | 2026-12-10 | no | no |
+| Eyecon | email | n/a | n/a | 2026-12-10 | no | no |
+| National Do Not Call Registry | manual | n/a | ok | 2026-12-10 | yes | no |
+| Spy Dialer | manual | n/a | ok | 2026-12-10 | yes | no |
+| Pipl | email | n/a | n/a | 2026-12-10 | no | no |
+| Google - Results About You | manual | n/a | ok | 2026-12-10 | no | no |
+| Google - Outdated Content | manual | n/a | ok | 2026-12-10 | no | no |
+| CalPrivacy DROP | manual | n/a | ok | 2026-12-10 | no | no |
 
 ## How confident should I be?
 
